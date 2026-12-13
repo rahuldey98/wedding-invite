@@ -1,48 +1,71 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { weddingData } from '../config/weddingData';
 
-interface TimeLeft {
+interface CountdownState {
+  eyebrow: string;
+  subtitle: string;
   days: number;
   hours: number;
   minutes: number;
   seconds: number;
 }
 
+const splitDiff = (diff: number) => ({
+  days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+  hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+  minutes: Math.floor((diff / 1000 / 60) % 60),
+  seconds: Math.floor((diff / 1000) % 60),
+});
+
 export const CountdownTimer = () => {
-  const { weddingDateISO } = weddingData.couple;
+  const { weddingDateISO, receptionDateISO } = weddingData.couple;
 
-  const calculateTimeLeft = (): TimeLeft => {
-    const target = new Date(weddingDateISO).getTime();
-    const now = new Date().getTime();
-    const diff = target - now;
+  const getCountdownState = useCallback((): CountdownState => {
+    const now = Date.now();
+    const weddingTarget = new Date(weddingDateISO).getTime();
+    const receptionTarget = new Date(receptionDateISO).getTime();
 
-    if (diff <= 0) {
-      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    if (now < weddingTarget) {
+      return {
+        eyebrow: 'Forever Begins In',
+        subtitle: 'Wedding · 29th January 2027 · 7:00 PM',
+        ...splitDiff(weddingTarget - now),
+      };
+    }
+
+    if (now < receptionTarget) {
+      return {
+        eyebrow: 'Reception Begins In',
+        subtitle: 'Reception · 31st January 2027 · 7:00 PM',
+        ...splitDiff(receptionTarget - now),
+      };
     }
 
     return {
-      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-      minutes: Math.floor((diff / 1000 / 60) % 60),
-      seconds: Math.floor((diff / 1000) % 60),
+      eyebrow: 'Happily Ever After',
+      subtitle: 'Celebrations · January 2027',
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
     };
-  };
+  }, [weddingDateISO, receptionDateISO]);
 
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft());
+  const [countdown, setCountdown] = useState<CountdownState>(getCountdownState);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      setCountdown(getCountdownState());
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [weddingDateISO]);
+  }, [getCountdownState]);
 
   const units = [
-    { label: 'Days', value: timeLeft.days },
-    { label: 'Hours', value: timeLeft.hours },
-    { label: 'Minutes', value: timeLeft.minutes },
-    { label: 'Seconds', value: timeLeft.seconds },
+    { label: 'Days', value: countdown.days },
+    { label: 'Hours', value: countdown.hours },
+    { label: 'Minutes', value: countdown.minutes },
+    { label: 'Seconds', value: countdown.seconds },
   ];
 
   return (
@@ -54,12 +77,12 @@ export const CountdownTimer = () => {
         <span className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#C5A059]/60" />
       </div>
 
-      {/* Section Label for clear separation from Hero without overpowering headings */}
+      {/* Stage-aware Countdown Label */}
       <p className="font-display text-xs sm:text-sm tracking-[0.24em] uppercase text-[#7A0000]/80">
-        Forever Begins In
+        {countdown.eyebrow}
       </p>
       <p className="font-body text-xs text-[#7A7570] mt-1 mb-7 tracking-wide">
-        29th January 2027
+        {countdown.subtitle}
       </p>
 
       <div className="w-full max-w-md flex items-center justify-center">

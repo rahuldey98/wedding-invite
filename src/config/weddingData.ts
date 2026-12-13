@@ -12,6 +12,7 @@ export interface WeddingConfig {
     displayNames: string;
     hashtag: string;
     weddingDateISO: string;
+    receptionDateISO: string;
     weddingDateFormatted: string;
     cardImage: string;
   };
@@ -30,7 +31,8 @@ export const weddingData: WeddingConfig = {
     bride: "Riya Dutta",
     displayNames: "Rahul & Riya",
     hashtag: "#rahul&riya",
-    weddingDateISO: "2027-01-29T22:00:00+05:30",
+    weddingDateISO: "2027-01-29T19:00:00+05:30",
+    receptionDateISO: "2027-01-31T19:00:00+05:30",
     weddingDateFormatted: "29th January 2027",
     cardImage: "./assets/rahul-riya-card.png"
   },

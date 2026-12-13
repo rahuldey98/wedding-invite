@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { EnvelopeGate } from './components/EnvelopeGate';
 import { HeroSection } from './components/HeroSection';
-import { ScratchCard } from './components/ScratchCard';
 import { CountdownTimer } from './components/CountdownTimer';
 import { EventsTimeline } from './components/EventsTimeline';
 import { IntroQuote } from './components/IntroQuote';
@@ -31,13 +30,10 @@ export function App() {
         }`}
       >
         <main className="w-full flex flex-col">
-          {/* Section 1: Parents' Invitation, Magenta Rahul & Riya, Kolkata Skyline */}
+          {/* Section 1: Wedding Invitation Hero */}
           <HeroSection />
 
-          {/* Section 2: Yellow Scratch-to-Reveal Card */}
-          <ScratchCard />
-
-          {/* Section 3: 4-Column Divider Countdown Timer */}
+          {/* Section 2: 4-Column Divider Countdown Timer */}
           <CountdownTimer />
 
           {/* Section 4: Crimson Background Events Schedule */}

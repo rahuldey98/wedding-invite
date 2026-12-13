@@ -30,10 +30,8 @@ export default {
         display: ['"Instrument Serif"', 'Georgia', 'serif'],
         inria: ['"Inria Serif"', 'Georgia', 'serif'],
         script: ['"Italianno"', 'cursive'],
-        'script-glow': ['"Great Vibes"', '"Italianno"', 'cursive'],
         'script-accent': ['"Lobster Two"', 'cursive'],
         body: ['"Judson"', 'Georgia', 'serif'],
-        orbitron: ['"Orbitron"', 'sans-serif'],
         sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       animation: {

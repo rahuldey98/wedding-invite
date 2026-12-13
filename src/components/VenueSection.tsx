@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { weddingData } from '../config/weddingData';
 
+const CONTACT_NUMBERS = ['8900338045', '9531754617', '8900335834'];
+
 export const VenueSection = () => {
   const { venue } = weddingData;
 
@@ -44,6 +46,36 @@ export const VenueSection = () => {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
+        </motion.div>
+
+        {/* Venue Address & Reception Details */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+          className="mt-6 flex flex-col items-center text-white/90 space-y-1.5"
+        >
+          <p className="font-display text-xl sm:text-2xl text-white tracking-wide">
+            &ldquo;Goenka Guest House&rdquo;
+          </p>
+          <p className="font-body text-xs sm:text-sm text-white/80">
+            (below Over bridge) Keranibandh, Bankura · 7:00 PM Onwards
+          </p>
+          <p className="font-sans text-xs text-white/75 pt-1 tracking-wide">
+            Contact:{' '}
+            {CONTACT_NUMBERS.map((num, idx) => (
+              <span key={num}>
+                <a
+                  href={`tel:${num}`}
+                  className="text-white/95 hover:text-[#FFF200] underline decoration-white/30 underline-offset-2 transition-colors"
+                >
+                  {num}
+                </a>
+                {idx < CONTACT_NUMBERS.length - 1 ? ' / ' : ''}
+              </span>
+            ))}
+          </p>
         </motion.div>
 
         {/* Direct Google Maps Navigation Button */}

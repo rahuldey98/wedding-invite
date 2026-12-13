@@ -252,7 +252,7 @@ export const ScratchCard: React.FC = () => {
           <div className="flex flex-col items-center justify-center text-center px-4 -mt-1 pointer-events-none">
             {/* "Save The Date!" in Glowing White Script Calligraphy */}
             <span
-              className="font-script text-[30px] sm:text-[36px] text-white tracking-wide leading-tight select-none"
+              className="font-script-glow text-[30px] sm:text-[36px] text-white tracking-wide leading-tight select-none"
               style={{
                 textShadow:
                   '0 0 8px rgba(255, 255, 255, 0.95), 0 0 16px rgba(255, 255, 255, 0.65), 0 0 24px rgba(255, 255, 255, 0.35)',

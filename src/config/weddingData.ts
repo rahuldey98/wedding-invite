@@ -32,7 +32,7 @@ export const weddingData: WeddingConfig = {
     hashtag: "#rahul&riya",
     weddingDateISO: "2027-01-29T22:00:00+05:30",
     weddingDateFormatted: "29th January 2027",
-    cardImage: "./assets/rahul-riya-card.jpg"
+    cardImage: "./assets/rahul-riya-card.png"
   },
   events: [
     {

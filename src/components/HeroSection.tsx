@@ -10,8 +10,8 @@ export const HeroSection = () => {
       />
 
       {/* Delicate Mughal/Heritage Arch Frame + Subtle Corner Florals & Lotus Mandala */}
-      <div className="relative w-full max-w-[400px] pt-8 pb-6 px-5 sm:px-7 flex flex-col items-center">
-        {/* Outer & Inner Arch Hairline Borders fading toward bottom */}
+      <div className="relative w-full max-w-[400px] pt-8 pb-4 px-5 sm:px-7 flex flex-col items-center">
+        {/* Outer & Inner Arch Hairline Borders fading softly into white */}
         <div
           aria-hidden="true"
           className="absolute inset-x-1 top-1 bottom-2 rounded-t-[190px] border border-[#C5A059]/35 pointer-events-none"
@@ -166,33 +166,30 @@ export const HeroSection = () => {
           {/* Delicate Hairline Divider */}
           <div className="w-16 h-[1px] bg-[#C5A059]/50 my-6" />
 
-          {/* Two-Column Date Split echoing CountdownTimer style */}
-          <div className="w-full max-w-[320px] grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
-            {/* Wedding Date */}
-            <div className="flex flex-col items-center">
-              <span className="font-display text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#7A7570]">
+          {/* Two-Card Date Split visually distinct from Countdown */}
+          <div className="w-full max-w-[330px] grid grid-cols-2 gap-3">
+            {/* Wedding Date Card */}
+            <div className="flex flex-col items-center rounded-xl bg-[#FDFBF7]/90 border border-[#C5A059]/35 py-3 px-2">
+              <span className="font-display text-[11px] tracking-[0.2em] uppercase text-[#7A0000]/80">
                 Wedding
               </span>
-              <span className="font-display text-4xl sm:text-5xl text-[#4A0000] font-normal leading-none tabular-nums mt-1.5">
+              <span className="font-display text-3xl sm:text-4xl text-[#4A0000] font-normal leading-none tabular-nums mt-1">
                 29
               </span>
-              <span className="font-body text-xs text-[#7A7570] mt-1.5">
+              <span className="font-body text-[11px] sm:text-xs text-[#7A7570] mt-1">
                 Jan 2027 · Friday
               </span>
             </div>
 
-            {/* Vertical Crimson Divider */}
-            <div className="h-14 w-[1.5px] bg-[#6E0000]/45 self-center" />
-
-            {/* Reception Date */}
-            <div className="flex flex-col items-center">
-              <span className="font-display text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#7A7570]">
+            {/* Reception Date Card */}
+            <div className="flex flex-col items-center rounded-xl bg-[#FDFBF7]/90 border border-[#C5A059]/35 py-3 px-2">
+              <span className="font-display text-[11px] tracking-[0.2em] uppercase text-[#7A0000]/80">
                 Reception
               </span>
-              <span className="font-display text-4xl sm:text-5xl text-[#4A0000] font-normal leading-none tabular-nums mt-1.5">
+              <span className="font-display text-3xl sm:text-4xl text-[#4A0000] font-normal leading-none tabular-nums mt-1">
                 31
               </span>
-              <span className="font-body text-xs text-[#7A7570] mt-1.5">
+              <span className="font-body text-[11px] sm:text-xs text-[#7A7570] mt-1">
                 Jan 2027 · Sun · 7 PM
               </span>
             </div>
@@ -201,7 +198,7 @@ export const HeroSection = () => {
           {/* Subtle Venue Link to Map Section */}
           <a
             href="#venue"
-            className="mt-6 font-body text-xs text-[#7A7570] hover:text-[#7A0000] transition-colors tracking-wide"
+            className="mt-5 font-body text-xs text-[#7A7570] hover:text-[#7A0000] transition-colors tracking-wide"
           >
             Goenka Guest House · Keranibandh, Bankura
           </a>

@@ -177,7 +177,7 @@ export const HeroSection = () => {
                 29
               </span>
               <span className="font-body text-[11px] sm:text-xs text-[#7A7570] mt-1">
-                Jan 2027 · Friday
+                Jan 2027 · Fri · 7 PM
               </span>
             </div>
 
